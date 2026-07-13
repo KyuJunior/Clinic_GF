@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Windows;
+using MaterialDesignThemes.Wpf;
 
 namespace MedicalApp.Services
 {
@@ -79,12 +80,15 @@ namespace MedicalApp.Services
                 mergedDicts.Add(newTheme);
             }
 
-            // Sync wpf-ui theme
+
+
+            // Sync MaterialDesignThemes base theme
             try
             {
-                Wpf.Ui.Appearance.ApplicationThemeManager.Apply(
-                    isDark ? Wpf.Ui.Appearance.ApplicationTheme.Dark : Wpf.Ui.Appearance.ApplicationTheme.Light
-                );
+                var paletteHelper = new MaterialDesignThemes.Wpf.PaletteHelper();
+                var theme = paletteHelper.GetTheme();
+                theme.SetBaseTheme(isDark ? MaterialDesignThemes.Wpf.BaseTheme.Dark : MaterialDesignThemes.Wpf.BaseTheme.Light);
+                paletteHelper.SetTheme(theme);
             }
             catch { }
         }
